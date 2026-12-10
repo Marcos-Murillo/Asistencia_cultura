@@ -113,6 +113,8 @@ export interface UserProfile {
   gruposAsignados?: string[]
   rol?: "ESTUDIANTE" | "DIRECTOR" | "MONITOR" | "ENTRENADOR" | "FISIOTERAPEUTA" | "SUPER_ADMIN"
   esFisioterapeutaEncargado?: boolean
+  /** Permiso para calificar el Festival Univalluno de la Canción. */
+  esJuez?: boolean
   createdAt: Date
   lastAttendance: Date
 }

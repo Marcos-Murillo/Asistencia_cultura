@@ -28,10 +28,12 @@ import {
   getAllCulturalGroups as getAllCulturalGroupsRouter,
 } from "@/lib/db-router"
 import {
+  clearPortalSession,
   findSimilarUsersBothAreas,
   identityFromUser,
   loginParticipant,
   lookupParticipantByDocumento,
+  savePortalSession,
   type PortalIdentity,
 } from "@/lib/participant-identity"
 import type { Area } from "@/lib/firebase-config"
@@ -71,6 +73,10 @@ export default function RegistroAsistencia() {
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const [authMode, setAuthMode] = useState<"login" | "registro" | "perfil">("login")
+
+  useEffect(() => {
+    if (identity) savePortalSession(identity)
+  }, [identity])
   const [loginDocumento, setLoginDocumento] = useState("")
   const [loginCorreo, setLoginCorreo] = useState("")
   const [isLoggingIn, setIsLoggingIn] = useState(false)
@@ -213,6 +219,7 @@ export default function RegistroAsistencia() {
   const handleDismissSuggestions = () => {
     setShowSuggestions(false)
     setIdentity(null)
+    clearPortalSession()
   }
 
   const validateStep = (step: number): boolean => {
@@ -475,6 +482,7 @@ export default function RegistroAsistencia() {
               : "cultura"
         }
         onLogout={() => {
+          clearPortalSession()
           setAuthMode("login")
           setIdentity(null)
           setRegistroArea("")

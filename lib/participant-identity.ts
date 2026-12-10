@@ -230,3 +230,39 @@ export function mergeIdentityUser(identity: PortalIdentity, area: Area, user: Us
   next.correo = next.profile.correo
   return next
 }
+
+const PORTAL_SESSION_KEY = "portalSession"
+
+export type PortalSession = {
+  documento: string
+  correo: string
+  nombres: string
+}
+
+export function savePortalSession(identity: PortalIdentity) {
+  if (typeof window === "undefined") return
+  const session: PortalSession = {
+    documento: identity.documento,
+    correo: identity.correo,
+    nombres: identity.profile.nombres,
+  }
+  sessionStorage.setItem(PORTAL_SESSION_KEY, JSON.stringify(session))
+}
+
+export function readPortalSession(): PortalSession | null {
+  if (typeof window === "undefined") return null
+  const raw = sessionStorage.getItem(PORTAL_SESSION_KEY)
+  if (!raw) return null
+  try {
+    const parsed = JSON.parse(raw) as PortalSession
+    if (!parsed.documento || !parsed.correo) return null
+    return parsed
+  } catch {
+    return null
+  }
+}
+
+export function clearPortalSession() {
+  if (typeof window === "undefined") return
+  sessionStorage.removeItem(PORTAL_SESSION_KEY)
+}

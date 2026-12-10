@@ -95,6 +95,7 @@ export default function UsuariosPage() {
   const [userToAssignRole, setUserToAssignRole] = useState<UserProfile | null>(null)
   const [selectedRole, setSelectedRole] = useState<UserRole>("ESTUDIANTE")
   const [esFisioEncargado, setEsFisioEncargado] = useState(false)
+  const [esJuez, setEsJuez] = useState(false)
   const [isAssigningRole, setIsAssigningRole] = useState(false)
   const [groupDialogOpen, setGroupDialogOpen] = useState(false)
   const [userToAssignGroup, setUserToAssignGroup] = useState<UserProfile | null>(null)
@@ -356,6 +357,7 @@ export default function UsuariosPage() {
     setUserToAssignRole(user)
     setSelectedRole((canonicalManagerRole(area, user.rol) || "ESTUDIANTE") as UserRole)
     setEsFisioEncargado(Boolean(user.esFisioterapeutaEncargado))
+    setEsJuez(Boolean(user.esJuez))
     setRoleDialogOpen(true)
   }
 
@@ -366,8 +368,9 @@ export default function UsuariosPage() {
     try {
       await updateUserRoleRouter(area, userToAssignRole.id, selectedRole, {
         esFisioterapeutaEncargado: selectedRole === "FISIOTERAPEUTA" && esFisioEncargado,
+        esJuez,
       })
-      setSuccess(`Rol actualizado a ${roleLabel(selectedRole as UserProfile["rol"])}${selectedRole === "FISIOTERAPEUTA" && esFisioEncargado ? " (encargado)" : ""} exitosamente`)
+      setSuccess(`Rol actualizado a ${roleLabel(selectedRole as UserProfile["rol"])}${selectedRole === "FISIOTERAPEUTA" && esFisioEncargado ? " (encargado)" : ""}${esJuez ? ". Permiso de juez activado" : ""} exitosamente`)
       await loadUsers()
       setRoleDialogOpen(false)
       setTimeout(() => setSuccess(null), 3000)
@@ -788,6 +791,9 @@ export default function UsuariosPage() {
                                 <div>
                                   <div className="font-medium">{formatNombre(user.nombres)}</div>
                                   <div className="text-sm text-gray-500">{user.correo}</div>
+                                  {user.esJuez && (
+                                    <Badge className="mt-1 bg-amber-100 text-amber-800 hover:bg-amber-100">Juez</Badge>
+                                  )}
                                   {user.area === 'deporte' && user.codigoEstudiantil && (
                                     <div className="text-xs text-blue-600 mt-1">
                                       Código: {user.codigoEstudiantil}
@@ -953,6 +959,12 @@ export default function UsuariosPage() {
                           </span>
                           {roleLabel(selectedUser.rol)}
                         </span>
+                        {selectedUser.esJuez && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
+                            <Music className="h-3 w-3" />
+                            Juez
+                          </span>
+                        )}
                         {userGroups.length > 0 && (
                           <span className="rounded-full bg-orange-100 px-2.5 py-1 text-xs font-medium text-orange-700">
                             +{userGroups.length}
@@ -1418,6 +1430,19 @@ export default function UsuariosPage() {
                     {area === "deporte" ? " El fisioterapeuta ingresa por el mismo login y no requiere grupo asignado." : ""}
                   </p>
                 </div>
+
+                <label className="flex items-start gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    className="mt-1"
+                    checked={esJuez}
+                    onChange={(e) => setEsJuez(e.target.checked)}
+                  />
+                  <span>
+                    <strong>Juez del Festival Univalluno.</strong> Puede entrar a calificar desde la página principal.
+                    Sin este permiso, la calificación no le aparece.
+                  </span>
+                </label>
 
                 {selectedRole === "FISIOTERAPEUTA" && (
                   <label className="flex items-center gap-2 text-sm">

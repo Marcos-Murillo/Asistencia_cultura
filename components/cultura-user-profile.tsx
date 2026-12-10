@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -37,6 +38,7 @@ import {
   LogOut,
   MapPin,
   Megaphone,
+  MicVocal,
   MoreHorizontal,
   Music,
   Trophy,
@@ -554,6 +556,7 @@ export function CulturaUserProfile({
   const availableEventos = availableItems.filter((i) => i.tipo === "evento")
 
   const highlightMenuButton = (showPostRegistroQuestion || menuTutorialActive) && !showCodigoDialog
+  const esJuez = Boolean(identity.cultura?.esJuez || identity.deporte?.esJuez || identity.profile.esJuez)
 
   const handleMenuOpenChange = (open: boolean) => {
     setMenuOpen(open)
@@ -742,6 +745,14 @@ export function CulturaUserProfile({
                     Reservar escenario
                   </DropdownMenuItem>
                 )}
+                {esJuez && (
+                  <DropdownMenuItem asChild className="focus:bg-zinc-800 focus:text-white">
+                    <Link href="/calificar-festival">
+                      <MicVocal className="mr-2 h-4 w-4" />
+                      Calificar Festival Univalluno
+                    </Link>
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuSeparator className="bg-zinc-800" />
                 <DropdownMenuItem
                   className="text-red-400 focus:bg-zinc-800 focus:text-red-300"
@@ -754,6 +765,19 @@ export function CulturaUserProfile({
             </DropdownMenu>
           </div>
         </div>
+
+        {esJuez && (
+          <Link
+            href="/calificar-festival"
+            className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-amber-300/40 bg-gradient-to-r from-amber-500/20 to-orange-500/10 p-4 sm:mb-6"
+          >
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-amber-100">Festival Univalluno de la Canción</p>
+              <p className="text-xs text-amber-100/80">Entra a calificar como juez</p>
+            </div>
+            <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" />
+          </Link>
+        )}
 
         {/* Post-registration question */}
         {showPostRegistroQuestion && !showCodigoDialog && (

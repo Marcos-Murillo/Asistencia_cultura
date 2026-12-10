@@ -1323,7 +1323,7 @@ export async function updateUserRole(
   area: Area,
   userId: string,
   role: string,
-  extras?: { esFisioterapeutaEncargado?: boolean },
+  extras?: { esFisioterapeutaEncargado?: boolean; esJuez?: boolean },
 ): Promise<void> {
   validateAreaSpecified(area)
   
@@ -1333,10 +1333,12 @@ export async function updateUserRole(
     
     const storedRole = canonicalManagerRole(area, role)
     console.log("[db-router] Updating user role in area:", area, "User:", userId, "New role:", storedRole)
-    await updateDoc(userRef, {
+    const payload: Record<string, unknown> = {
       rol: storedRole,
       esFisioterapeutaEncargado: storedRole === "FISIOTERAPEUTA" ? Boolean(extras?.esFisioterapeutaEncargado) : false,
-    })
+    }
+    if (typeof extras?.esJuez === "boolean") payload.esJuez = extras.esJuez
+    await updateDoc(userRef, payload)
     console.log("[db-router] User role updated successfully")
   } catch (error) {
     console.error("[db-router] Error updating user role:", error)

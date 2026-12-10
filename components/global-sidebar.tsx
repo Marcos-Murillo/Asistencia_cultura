@@ -22,6 +22,7 @@ import {
   ListChecks,
   Trophy,
   HeartPulse,
+  MicVocal,
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
@@ -77,6 +78,11 @@ export function GlobalSidebar({ isOpen, onToggle }: GlobalSidebarProps) {
     ? [{ icon: Trophy, label: "Torneos", path: "/torneos" }]
     : []
 
+  const festivalItem =
+    area === "cultura" || isSuperAdmin
+      ? [{ icon: MicVocal, label: "Festival Univalluno", path: "/festival-univalluno" }]
+      : []
+
   // Páginas exclusivas de Super Admin
   const superAdminNavItems: NavItem[] = [
     { icon: UserCog, label: "Super Admin", path: "/super-admin", superAdminOnly: true },
@@ -118,7 +124,7 @@ export function GlobalSidebar({ isOpen, onToggle }: GlobalSidebarProps) {
         <nav className="p-4 space-y-1 overflow-y-auto h-[calc(100vh-73px)]">
           {/* Páginas Generales */}
           <div className="space-y-1">
-            {[...generalNavItems, ...fisioterapiaItem, ...torneosItem].map((item) => {
+            {[...generalNavItems, ...festivalItem, ...fisioterapiaItem, ...torneosItem].map((item) => {
               const Icon = item.icon
               const isActive = pathname === item.path || (item.path !== "/" && pathname.startsWith(item.path))
               

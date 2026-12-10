@@ -72,7 +72,7 @@ export function GlobalHeader() {
   }
 
   // No mostrar en páginas de login, página principal, ni páginas de manager
-  const hideHeaderPaths = ["/", "/login", "/login-admin", "/login-manager", "/convocatorias", "/inscripcion-deporte", "/convocatorias-deporte"]
+  const hideHeaderPaths = ["/", "/login", "/login-admin", "/login-manager", "/convocatorias", "/inscripcion-deporte", "/convocatorias-deporte", "/calificar-festival"]
   const isManagerPage = pathname.startsWith("/manager/")
   const isFisioterapiaPage = pathname.startsWith("/fisioterapia")
   
